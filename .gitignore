@@ -1,0 +1,25 @@
+# User-supplied game data and generated outputs
+/game/
+/generated/*
+!/generated/rexglue.cmake
+/third_party/
+/out/
+/build/
+/dist/
+/logs/
+/cache/
+/saves/
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.xex
+*.iso
+*.dat
+*.bak
+*.original
+game_path.txt
+beautiful_katamari.toml
+imgui.ini
+CMakeUserPresets.json
