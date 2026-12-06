@@ -1,63 +1,94 @@
-# Beautiful Katamari PC — source build (v0.1.0-alpha)
+# Beautiful Katamari PC
 
-Unofficial Windows x64 recompilation project. Based on
-[elfhuo-Github/beautiful-katamari-recomp](https://github.com/elfhuo-Github/beautiful-katamari-recomp)
-and [ReXGlue](https://github.com/rexglue/rexglue-sdk), with local Windows fixes.
-Beautiful Katamari belongs to its respective rights holders. No affiliation
-or endorsement is implied.
+**Unofficial Windows x64 recompilation • Vulkan • v0.1.0-alpha**
+
+A Windows-focused derivative of [beautiful-katamari-recomp](https://github.com/elfhuo-Github/beautiful-katamari-recomp), powered by [ReXGlue](https://github.com/rexglue/rexglue-sdk). This project builds a PC executable locally from your own compatible Xbox 360 game files.
+
+## Features
+
+- Windows x64 build with Vulkan graphics.
+- Custom in-game settings menu with resolution, graphics and performance options.
+- Adjustable host FPS limit and display synchronization.
+- Performance overlay with host FPS and frame-time graph.
+- Master volume and mute controls.
+- Game folder selection with remembered location.
+- Fixes for missing menu tiles and looping XMA audio.
+- Local-only binding for the game's startup UDP socket.
+- Automated source builder using a pinned SDK revision.
 
 ## Status
 
-Experimental source builder; fresh-checkout validation is still required.
-The locally developed Windows build has been tested on one PC. This is
-not a guarantee of other hardware compatibility.
+Early alpha. A clean local build and gameplay smoke test have succeeded on a Windows 11 PC with a Ryzen 5 5500, Radeon RX 580 (8 GB) and 32 GB RAM. Full-game completion, other game revisions and broader hardware compatibility have not yet been verified. Host presentation FPS is not necessarily the game's simulation FPS.
 
-## Requirements
+## Build requirements
 
-- Windows 10/11 x64, Vulkan-compatible graphics driver.
-- Visual Studio 2022 Build Tools with Desktop development with C++,
-  MSVC x64 tools and Windows SDK.
-- LLVM (clang, clang++, lld-link), Git, Ninja and CMake 3.29 or newer
-  (the pinned SDK may require additional prerequisites).
-- Vulkan SDK if required by the pinned SDK configuration.
-- Your own compatible extracted game files. Tested game version:
-  USA (En,Ja), title ID 4E4D07DC, media ID 2C479157, version 0.0.0.4.
+- Windows 10/11 x64 with a Vulkan-capable GPU and driver.
+- Visual Studio 2022 Build Tools: Desktop development with C++, MSVC x64 tools and Windows SDK.
+- LLVM (clang, clang++, lld-link), Git, Ninja and CMake 3.29 or newer (the pinned SDK may require additional prerequisites).
+- Vulkan SDK if required by the SDK configuration.
+- Your own compatible extracted game files.
 
-## Build locally
+Tested game revision: USA (En,Ja), title ID `4E4D07DC`, media ID `2C479157`, version `0.0.0.4`.
 
-1. Place your game files in `game/` at the repository root, with
-   `default.xex`, `d02.dat` through `d05.dat` and `data/` directly inside.
-2. Open **x64 Native Tools Command Prompt for VS 2022**, navigate to the
-   repository root, and run `Build.bat`.
-3. If PowerShell execution is restricted, review the script and follow
-   your system's permitted script execution process.
-4. The builder checks out the pinned ReXGlue revision, initializes its
-   dependencies, applies the local patches, builds the Vulkan SDK and
-   generates the game code from your local executable.
-5. The output is under `out/build/win-amd64-release/`. Run
-   `beautiful_katamari.exe` and select your game folder when prompted.
+Tested `default.xex` SHA-256:
 
-Build parallelism defaults to 8. Example: `Build.bat -Jobs 4`.
+```text
+562E25174593942B4A6425CAE9AFA0E45C64D3711DE58CD1A6772CDD916279F1
+```
 
-If the builder fails, retain the first error message. Do not ignore a failed
-patch or substitute a different SDK revision without checking compatibility.
+## Build from source
 
-## Controls and saves
+Clone the repository after obtaining access:
 
-F4: PC settings. F6: performance overlay. F8: advanced SDK settings.
-Controller support is provided by the runtime. Default user data is stored
-under the Windows Documents folder in `beautiful_katamari`.
+```cmd
+git clone https://github.com/AmPulaMica/Beautiful-Katamari-PC.git
+cd Beautiful-Katamari-PC
+```
+
+Create a `game` folder in the repository root and place your extracted game files inside it, retaining the original directory layout. Required entries include:
+
+```text
+game/
+  default.xex
+  d02.dat
+  d03.dat
+  d04.dat
+  d05.dat
+  data/
+```
+
+Open **x64 Native Tools Command Prompt for VS 2022**, navigate to the repository root, and run:
+
+```cmd
+Build.bat -Jobs 8
+```
+
+The builder downloads the pinned ReXGlue SDK and dependencies, applies the local patches, builds the Vulkan runtime, generates the game code and compiles the executable. If Windows blocks script execution, review the script and follow your system's permitted script execution process.
+
+After a successful build, open `out/build/win-amd64-release/` and run `beautiful_katamari.exe`. Select your game folder if prompted. Keep the two runtime DLLs alongside the executable.
+
+If a build fails, retain the first error message. Do not ignore a failed patch or substitute an untested SDK revision.
+
+## Controls and settings
+
+| Shortcut | Function |
+| --- | --- |
+| F4 | PC settings |
+| F6 | Host performance overlay |
+| F8 | Advanced SDK settings |
+
+Some graphics settings require a restart. Default user data is stored in `Documents/beautiful_katamari/`. Controller support is provided by the runtime.
+
+## Reporting issues
+
+Include your Windows version, CPU, GPU, graphics driver, game revision, build commit and steps to reproduce the issue. For build failures, include the first error message. Remove personal paths and other private information from logs. Do not attach game files or generated guest code.
 
 ## Credits and licensing
 
-The upstream project license is preserved in `LICENSE`; ReXGlue's notice is
-in `licenses/ReXGlue.txt`. Local runtime patches include audio, frame pacing,
-performance reporting and loopback binding changes. The upstream SDK
-checkout contains its dependency license files. FFmpeg and libmspack require
-particular care if distributing compiled runtime binaries. This source
-builder does not establish permission to redistribute translated game code
-or establish binary redistribution compliance. Review the applicable rights
-and licenses before publishing or sharing any compiled output.
+- [Original Beautiful Katamari recompilation project](https://github.com/elfhuo-Github/beautiful-katamari-recomp).
+- [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) and Xenia contributors.
+- Bandai Namco and the original game developers.
 
-Do not commit game data, generated guest code, compiled binaries, personal
-configurations, save files, or logs.
+The upstream project license is preserved in [LICENSE](LICENSE); ReXGlue's notice is in [licenses/ReXGlue.txt](licenses/ReXGlue.txt). SDK dependencies retain their respective licenses. The local patches do not change the rights in the original game. FFmpeg and libmspack have additional obligations for binary redistribution; see [FFmpeg's licensing guidance](https://ffmpeg.org/legal.html).
+
+This is an unofficial project, not affiliated with or endorsed by the game's rights holders. No game files or generated guest code are included in this repository. The source builder does not establish permission to redistribute compiled translations of the game or establish binary redistribution compliance.
