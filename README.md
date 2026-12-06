@@ -20,6 +20,18 @@ A Windows-focused derivative of [beautiful-katamari-recomp](https://github.com/e
 
 Early alpha. A clean local build and gameplay smoke test have succeeded on a Windows 11 PC with a Ryzen 5 5500, Radeon RX 580 (8 GB) and 32 GB RAM. Full-game completion, other game revisions and broader hardware compatibility have not yet been verified. Host presentation FPS is not necessarily the game's simulation FPS.
 
+## Screenshots
+
+Screenshots from the tested Windows alpha build.
+
+| Save selection | PC settings (F4) |
+| :---: | :---: |
+| ![Save selection](screenshots/save-selection.webp) | ![PC settings menu](screenshots/pc-settings.webp) |
+| **Gameplay** | **Host performance overlay (F6)** |
+| ![Gameplay](screenshots/gameplay.webp) | ![Host performance overlay](screenshots/performance-overlay.webp) |
+
+The performance overlay measures host presentation FPS and frame times, not necessarily unique game frames or simulation speed.
+
 ## Build requirements
 
 - Windows 10/11 x64 with a Vulkan-capable GPU and driver.
