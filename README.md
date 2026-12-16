@@ -5,6 +5,7 @@ Unofficial native Windows recompilation of Beautiful Katamari using ReXGlue SDK 
 ## v0.11.0-alpha
 
 - Migrated to ReXGlue SDK 0.15.0.
+- Migrated to DX12.
 - Integrated standalone installation wizard.
 - RecompLauncher Easy Setup support.
 - Support for all seven Xbox LIVE DLC packages.
