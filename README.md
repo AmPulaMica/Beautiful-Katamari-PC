@@ -28,6 +28,8 @@ Keep all runtime DLLs alongside the executable.
 
 To reopen installation, run `beautiful_katamari.exe --standalone-setup`.
 
+## And as a warning please don't mix the game files with the dlcs,keep them both in separate folders and don't extract the dlcs either,keep them in their original xbox live dlc package.
+
 ## Controls
 
 - F4 - PC settings
