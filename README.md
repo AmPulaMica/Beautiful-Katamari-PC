@@ -8,7 +8,7 @@ Unofficial native Windows recompilation of Beautiful Katamari using ReXGlue SDK 
 - Migrated to DX12.
 - Integrated standalone installation wizard.
 - RecompLauncher Easy Setup support.
-- Support for all seven Xbox LIVE DLC packages.
+- Support for all seven Xbox LIVE DLC packages (DLC Maps).
 - Fixed DLC stage dispatch crashes.
 - Improved game timing and world map pacing.
 - Selectable 60, 90 and 120 FPS.
