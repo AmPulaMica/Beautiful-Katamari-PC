@@ -1,0 +1,453 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Beautiful Katamari PC",
+  "repo": "AmPulaMica/Beautiful-Katamari-PC",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Beautiful Katamari (USA) extracted game folder",
+      "help": "Choose the folder containing default.xex, d02.dat through d05.dat, and data.",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "file": "default.xex",
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "into": "game",
+      "contains": [
+        "default.xex",
+        "d02.dat",
+        "d03.dat",
+        "d04.dat",
+        "d05.dat",
+        "data"
+      ]
+    },
+    {
+      "id": "dlc1",
+      "role": "dlc",
+      "label": "Dangerous Katamari",
+      "optional": true,
+      "help": "Choose the original Xbox LIVE package beginning with 9488B609 in 4E4D07DC/00000002. Leave it packed.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "destination": "bk_dlc/9488B6099122F93196838A163B6CECD4C47B78E24E"
+    },
+    {
+      "id": "dlc2",
+      "role": "dlc",
+      "label": "High-Calorie Katamari",
+      "optional": true,
+      "help": "Choose the original Xbox LIVE package beginning with D47DE91A in 4E4D07DC/00000002. Leave it packed.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "destination": "bk_dlc/D47DE91A30CF294EE16C2FEEE6B56F5F7AF8F7DA4E"
+    },
+    {
+      "id": "dlc3",
+      "role": "dlc",
+      "label": "Mechanical Katamari",
+      "optional": true,
+      "help": "Choose the original Xbox LIVE package beginning with D0CF5278 in 4E4D07DC/00000002. Leave it packed.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "destination": "bk_dlc/D0CF5278DF17B20C66ABD1FF072DF16392F1DE4E4E"
+    },
+    {
+      "id": "dlc4",
+      "role": "dlc",
+      "label": "Milky Way Constellations",
+      "optional": true,
+      "help": "Choose the original Xbox LIVE package beginning with 710B85D1 in 4E4D07DC/00000002. Leave it packed.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "destination": "bk_dlc/710B85D1F36829116B46BAAC7CAC2E4A49A88AC14E"
+    },
+    {
+      "id": "dlc5",
+      "role": "dlc",
+      "label": "Perfectly Sized Katamari",
+      "optional": true,
+      "help": "Choose the original Xbox LIVE package beginning with CE97AA8F in 4E4D07DC/00000002. Leave it packed.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "destination": "bk_dlc/CE97AA8FE56754BE05E073B4B816B5B97ED06AE04E"
+    },
+    {
+      "id": "dlc6",
+      "role": "dlc",
+      "label": "Shopping Spree",
+      "optional": true,
+      "help": "Choose the original Xbox LIVE package beginning with CAC31BC1 in 4E4D07DC/00000002. Leave it packed.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "destination": "bk_dlc/CAC31BC1DBF916801DAB27E4998430ADD859D3FB4E"
+    },
+    {
+      "id": "dlc7",
+      "role": "dlc",
+      "label": "The Weaver Girl",
+      "optional": true,
+      "help": "Choose the original Xbox LIVE package beginning with 2A67A02E in 4E4D07DC/00000002. Leave it packed.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4E4D07DC"
+        ]
+      },
+      "destination": "bk_dlc/2A67A02E381DF6379E5A27037496C9A3EC289D394E"
+    }
+  ],
+  "start": {
+    "program": [
+      "beautiful_katamari.exe"
+    ],
+    "args": [
+      "--title.game_root={install}/game",
+      "--app.user_root={data}/userdata",
+      "--app.cache_root={data}/cache"
+    ],
+    "env": {
+      "BK_INSTALL_DLC": "{install}/bk_dlc"
+    }
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{install}/beautiful_katamari.toml"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Display mode",
+      "group": "Display",
+      "in": "main",
+      "defaults": {
+        "ui/fullscreen": "true"
+      },
+      "choices": [
+        {
+          "label": "Fullscreen",
+          "set": {
+            "ui/fullscreen": "true"
+          }
+        },
+        {
+          "label": "Windowed",
+          "set": {
+            "ui/fullscreen": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "group": "Display",
+      "in": "main",
+      "defaults": {
+        "ui/resolution": "\"\""
+      },
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "ui/resolution": "\"\""
+          }
+        },
+        {
+          "label": "720p",
+          "set": {
+            "ui/resolution": "\"720p\""
+          }
+        },
+        {
+          "label": "1080p",
+          "set": {
+            "ui/resolution": "\"1080p\""
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "ui/resolution": "\"1440p\""
+          }
+        },
+        {
+          "label": "4K",
+          "set": {
+            "ui/resolution": "\"3840x2160\""
+          }
+        }
+      ],
+      "help": "Changes guest video mode and startup window size. Restart required."
+    },
+    {
+      "id": "display_vsync",
+      "label": "VSync",
+      "group": "Display",
+      "in": "main",
+      "defaults": {
+        "gpu/vsync": "true"
+      },
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "gpu/vsync": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "gpu/vsync": "false"
+          }
+        }
+      ],
+      "help": "Turning VSync off may cause tearing. The frame limit stays active."
+    },
+    {
+      "id": "host_fps",
+      "label": "Frame limit",
+      "group": "Display",
+      "in": "main",
+      "help": "World map up to 60 FPS. Maximum 120 FPS.",
+      "defaults": {
+        "gpu/frame_limit": "60.0",
+        "gpu/vblank_rate": "60.0"
+      },
+      "choices": [
+        {
+          "label": "60 FPS",
+          "set": {
+            "gpu/frame_limit": "60.0",
+            "gpu/vblank_rate": "60.0"
+          }
+        },
+        {
+          "label": "90 FPS",
+          "set": {
+            "gpu/frame_limit": "90.0",
+            "gpu/vblank_rate": "90.0"
+          }
+        },
+        {
+          "label": "120 FPS",
+          "set": {
+            "gpu/frame_limit": "120.0",
+            "gpu/vblank_rate": "120.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "render_scale",
+      "label": "Rendering scale",
+      "group": "Graphics",
+      "in": "main",
+      "defaults": {
+        "gpu/resolution_scale_x": "1",
+        "gpu/resolution_scale_y": "1"
+      },
+      "choices": [
+        {
+          "label": "1x (native)",
+          "set": {
+            "gpu/resolution_scale_x": "1",
+            "gpu/resolution_scale_y": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "gpu/resolution_scale_x": "2",
+            "gpu/resolution_scale_y": "2"
+          }
+        },
+        {
+          "label": "3x (experimental)",
+          "set": {
+            "gpu/resolution_scale_x": "3",
+            "gpu/resolution_scale_y": "3"
+          }
+        }
+      ],
+      "help": "Higher scales may reduce performance. Restart required."
+    },
+    {
+      "id": "anisotropic_filter",
+      "label": "Anisotropic filtering",
+      "group": "Graphics",
+      "in": "main",
+      "defaults": {
+        "gpu/anisotropic_override": "3"
+      },
+      "choices": [
+        {
+          "label": "Game default",
+          "set": {
+            "gpu/anisotropic_override": "-1"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "gpu/anisotropic_override": "0"
+          }
+        },
+        {
+          "label": "1x",
+          "set": {
+            "gpu/anisotropic_override": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "gpu/anisotropic_override": "2"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "gpu/anisotropic_override": "3"
+          }
+        },
+        {
+          "label": "8x",
+          "set": {
+            "gpu/anisotropic_override": "4"
+          }
+        },
+        {
+          "label": "16x",
+          "set": {
+            "gpu/anisotropic_override": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "master_volume",
+      "label": "Master volume",
+      "group": "Audio",
+      "in": "main",
+      "defaults": {
+        "apu/gain": "1.0"
+      },
+      "slider": {
+        "key": "apu/gain",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "format": "%.2f"
+      }
+    },
+    {
+      "id": "master_mute",
+      "label": "Mute audio",
+      "group": "Audio",
+      "in": "main",
+      "defaults": {
+        "apu/mute": "false"
+      },
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "apu/mute": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "apu/mute": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{data}/userdata"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{install}/game"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{install}/logs"
+      }
+    ]
+  },
+  "looks": {
+    "graphics": "d3d12"
+  }
+}

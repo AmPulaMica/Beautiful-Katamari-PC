@@ -1,23 +1,37 @@
-# Windows build of Beautiful Katamari recomp.
-# The upstream project license is retained in LICENSE.
+# beautiful_katamari - ReXGlue Recompiled Project
+#
+# The SDK package provides rexglue_project and the rexglue_setup_* functions.
+
 cmake_minimum_required(VERSION 3.25)
 project(beautiful_katamari LANGUAGES CXX)
-if(NOT WIN32)
-    message(FATAL_ERROR "This Windows configuration requires Windows x64.")
-endif()
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(REXSDK_DIR "" CACHE PATH "Optional ReXGlue SDK source tree")
-include(generated/rexglue.cmake)
-# BK_WINDOWS_BASELINE
-add_executable(beautiful_katamari WIN32 src/windows_boot_app.cpp)
-rexglue_setup_target(beautiful_katamari GPU_PLUGINS xenos)
-target_compile_options(beautiful_katamari PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-O2>)
-target_compile_options(beautiful_katamari_recomp PRIVATE -O2)
-set_target_properties(beautiful_katamari beautiful_katamari_recomp
-    PROPERTIES INTERPROCEDURAL_OPTIMIZATION FALSE)
-# BK_RELEASE_V6
-enable_language(RC)
-target_sources(beautiful_katamari PRIVATE src/bk_pc.rc)
-target_include_directories(beautiful_katamari PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
-set_property(SOURCE src/bk_pc.rc APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/bk_pc.ico")
+
+if (REXSDK_DIR)
+  add_subdirectory("${REXSDK_DIR}" rexglue-sdk)
+else ()
+  find_package(rexglue 0.15.0 REQUIRED CONFIG)
+endif ()
+rexglue_project(beautiful_katamari OUTPUT_DIR generated/default)
+
+# Host sources. src/main.cpp stays on the executable.
+set(BEAUTIFULKATAMARI_HOST_SOURCES src/beautiful_katamari_hooks.cpp)
+
+# OBJECT and never STATIC, an archive drops the REX_EXPORT symbols.
+add_library(beautiful_katamari_common OBJECT ${BEAUTIFULKATAMARI_HOST_SOURCES})
+rexglue_setup_host_library(beautiful_katamari_common)
+
+if (WIN32)
+  add_executable(beautiful_katamari WIN32 src/main.cpp)
+else ()
+  add_executable(beautiful_katamari src/main.cpp)
+endif ()
+
+rexglue_setup_target(beautiful_katamari)
+target_link_libraries(beautiful_katamari PRIVATE beautiful_katamari_common)
+
+# BK_STANDALONE_SETUP_V1
+if(WIN32)
+  target_link_libraries(beautiful_katamari PRIVATE ole32 uuid shell32 user32 bcrypt)
+endif()
