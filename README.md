@@ -29,6 +29,7 @@ Keep all runtime DLLs alongside the executable.
 
 To reopen installation, run `beautiful_katamari.exe --standalone-setup`.
 
+## If you get a firewall pop up if you want to accept network access or not just press on no,that was for the multiplayer that the old port that I took from had.
 ## And as a warning please don't mix the game files with the dlcs,keep them both in separate folders and don't extract the dlcs either,keep them in their original xbox live dlc package.
 ## And one more warning is that u might observe that loading screens when u go into a map might be a bit faster on 90-120 fps but gameplay itself its fine.
 
